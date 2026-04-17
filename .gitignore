@@ -1,0 +1,13 @@
+node_modules
+dist
+build
+.env
+uploads
+*.zip
+*.gz
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.tar.gz
+.DS_Store

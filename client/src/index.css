@@ -1,0 +1,320 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+
+  /* Brand gradient stops (auth/onboarding CTA colours) */
+  --brand-start: #1d4ed8;
+  --brand-end: #0891b2;
+  --brand-wordmark-start: #1a7fe3;
+  --brand-wordmark-end: #06b6d4;
+
+  /* Maritime Palette - Deep Ocean Blues & Clean Whites */
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+
+  --primary: 215 85% 35%; /* Deep Navy */
+  --primary-foreground: 210 40% 98%;
+
+  --secondary: 200 90% 95%; /* Soft Sky Blue */
+  --secondary-foreground: 215 85% 35%;
+
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+
+  --accent: 38 92% 50%; /* Gold for accents/rank */
+  --accent-foreground: 222 47% 11%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 215 85% 35%;
+
+  --radius: 0.75rem;
+}
+
+.dark {
+  --brand-start: #1d4ed8;
+  --brand-end: #0891b2;
+  --brand-wordmark-start: #1a7fe3;
+  --brand-wordmark-end: #06b6d4;
+
+  --background: 222 47% 11%;
+  --foreground: 210 40% 96%;
+
+  --card: 222 47% 14%;
+  --card-foreground: 210 40% 96%;
+
+  --popover: 222 47% 14%;
+  --popover-foreground: 210 40% 96%;
+
+  --primary: 210 80% 55%;
+  --primary-foreground: 222 47% 11%;
+
+  --secondary: 215 30% 20%;
+  --secondary-foreground: 210 40% 90%;
+
+  --muted: 215 25% 18%;
+  --muted-foreground: 215 15% 60%;
+
+  --accent: 38 80% 50%;
+  --accent-foreground: 210 40% 96%;
+
+  --destructive: 0 62% 50%;
+  --destructive-foreground: 210 40% 96%;
+
+  --border: 215 25% 22%;
+  --input: 215 25% 22%;
+  --ring: 210 80% 55%;
+}
+
+.night {
+  --brand-start: #7f1d1d;
+  --brand-end: #991b1b;
+  --brand-wordmark-start: #b91c1c;
+  --brand-wordmark-end: #dc2626;
+
+  --background: 0 60% 4%;
+  --foreground: 0 65% 45%;
+
+  --card: 0 50% 7%;
+  --card-foreground: 0 65% 45%;
+
+  --popover: 0 50% 7%;
+  --popover-foreground: 0 65% 45%;
+
+  --primary: 0 75% 35%;
+  --primary-foreground: 0 60% 4%;
+
+  --secondary: 0 40% 10%;
+  --secondary-foreground: 0 55% 42%;
+
+  --muted: 0 30% 8%;
+  --muted-foreground: 0 35% 32%;
+
+  --accent: 0 65% 30%;
+  --accent-foreground: 0 65% 45%;
+
+  --destructive: 0 55% 30%;
+  --destructive-foreground: 0 65% 45%;
+
+  --border: 0 25% 13%;
+  --input: 0 25% 13%;
+  --ring: 0 75% 35%;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight text-foreground;
+  }
+}
+
+/* MapLibre GL overrides */
+.maplibregl-map {
+  font-family: var(--font-body);
+}
+
+.sq-marker-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: hsl(var(--primary));
+  border: 2.5px solid white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.sq-marker-dot:hover {
+  transform: scale(1.4);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.45), 0 0 0 3px hsl(var(--primary) / 0.3);
+}
+.sq-marker-dot.sq-marker-dark {
+  border-color: #334155;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+@keyframes vessel-glow {
+  0%, 100% { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), 0 0 8px rgba(255, 255, 255, 0.15); }
+  50% { box-shadow: 0 2px 16px rgba(0, 0, 0, 0.4), 0 0 14px rgba(255, 255, 255, 0.25); }
+}
+.sq-vessel-dot {
+  width: 62px;
+  height: 42px;
+  border-radius: 21px;
+  background: hsl(var(--primary));
+  border: 2.5px solid white;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), 0 0 12px rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: vessel-glow 2.5s ease-in-out infinite;
+}
+.sq-yacht-svg {
+  width: 50px;
+  height: 32px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+.sq-start-pin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #DC2626;
+  border: 3px solid white;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.5), 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.sq-popup-container .maplibregl-popup-content {
+  border-radius: 12px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: white;
+}
+.sq-popup-container .maplibregl-popup-tip {
+  border-top-color: white;
+}
+.sq-popup {
+  font-family: var(--font-body);
+  padding: 12px 16px;
+  min-width: 180px;
+}
+.sq-popup-header {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 4px;
+}
+.sq-popup-desc {
+  font-size: 12px;
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+.sq-popup-vessel {
+  font-size: 11px;
+  color: #777;
+  padding-top: 6px;
+  border-top: 1px solid #eee;
+}
+.sq-popup-dark {
+  background: #1e293b;
+}
+.sq-popup-dark .sq-popup-header {
+  color: #e2e8f0;
+}
+.sq-popup-dark .sq-popup-desc {
+  color: #94a3b8;
+}
+.sq-popup-dark .sq-popup-vessel {
+  color: #64748b;
+  border-color: #334155;
+}
+.dark .sq-popup-container .maplibregl-popup-content,
+.night .sq-popup-container .maplibregl-popup-content {
+  background: #1e293b;
+  border-color: #334155;
+}
+.dark .sq-popup-container .maplibregl-popup-tip,
+.night .sq-popup-container .maplibregl-popup-tip {
+  border-top-color: #1e293b;
+}
+.maplibregl-popup-close-button {
+  font-size: 18px;
+  padding: 4px 8px;
+  color: #888;
+}
+.maplibregl-popup-close-button:hover {
+  color: #333;
+  background: transparent;
+}
+
+.safe-area-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Hide scrollbar but keep scrollable */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Ken Burns effect for auth page hero slideshow ── */
+@keyframes ken-burns-1 {
+  0%   { transform: scale(1.0) translate(0%, 0%); }
+  100% { transform: scale(1.1) translate(-2%, -1%); }
+}
+@keyframes ken-burns-2 {
+  0%   { transform: scale(1.08) translate(2%, 1%); }
+  100% { transform: scale(1.0) translate(-1%, 0%); }
+}
+@keyframes ken-burns-3 {
+  0%   { transform: scale(1.0) translate(-1%, 1%); }
+  100% { transform: scale(1.1) translate(1%, -2%); }
+}
+.auth-slide-0 { animation: ken-burns-1 10s ease-in-out infinite alternate; }
+.auth-slide-1 { animation: ken-burns-2 10s ease-in-out infinite alternate; }
+.auth-slide-2 { animation: ken-burns-3 10s ease-in-out infinite alternate; }
+
+@keyframes nav-wiggle {
+  0%   { transform: rotate(0deg); }
+  20%  { transform: rotate(-8deg); }
+  40%  { transform: rotate(8deg); }
+  60%  { transform: rotate(-5deg); }
+  75%  { transform: rotate(5deg); }
+  90%  { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}
+.nav-icon-wiggle {
+  display: inline-flex;
+  animation: nav-wiggle 1.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* ── Auth / Onboarding brand gradient utilities ── */
+.bg-brand-gradient {
+  background: linear-gradient(90deg, var(--brand-start), var(--brand-end));
+}
+.bg-brand-gradient-135 {
+  background: linear-gradient(135deg, var(--brand-start), var(--brand-end));
+}
+.bg-brand-accent-line {
+  background: linear-gradient(90deg, transparent, var(--brand-start) 30%, var(--brand-end) 70%, transparent);
+}
+.text-brand-gradient {
+  background: linear-gradient(135deg, var(--brand-wordmark-start) 0%, var(--brand-wordmark-end) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Date input calendar icon visibility in dark / night modes ── */
+.dark input[type="date"]::-webkit-calendar-picker-indicator,
+.dark input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) opacity(0.6);
+  cursor: pointer;
+}
+.night input[type="date"]::-webkit-calendar-picker-indicator,
+.night input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) sepia(1) saturate(3) hue-rotate(300deg) opacity(0.65);
+  cursor: pointer;
+}

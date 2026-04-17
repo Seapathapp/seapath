@@ -1,0 +1,71 @@
+modules = ["nodejs-20", "postgresql-16"]
+[nix]
+channel = "stable-25_05"
+packages = ["unzip"]
+
+[agent]
+expertMode = true
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "dev-server"
+
+[[workflows.workflow]]
+name = "dev-server"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 5904
+externalPort = 3000
+
+[[ports]]
+localPort = 23636
+externalPort = 3001
+
+[[ports]]
+localPort = 23637
+externalPort = 3002
+
+[[ports]]
+localPort = 23638
+externalPort = 3003
+
+[[ports]]
+localPort = 23639
+externalPort = 5173
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 120000
+
+[deployment]
+deploymentTarget = "vm"
+run = ["npm", "run", "start"]
+build = ["npm", "run", "build"]
+
+[userenv]
+
+[userenv.shared]
+STRIPE_PRO_PRICE_ID_MONTHLY = "price_1TL7hEDEkAcr0jxR4zK4dEXU"
+STRIPE_PRO_PRICE_ID_ANNUAL = "price_1TL7pKDEkAcr0jxRQkbamlZK"
+ADMIN_SECRET = "bf4e1dac20d487f331c82025baa8c4c5092da7281075671241bae6072ccb3095"

@@ -1,0 +1,32 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "-bGmve8vTgjtKZTVJMurP"
+uri = "file://seapath-project-overview.md"
+type = "text"
+title = "SeaPath — Full Project Overview"
+
+[[outputs]]
+id = "ZTJyPdbl2cX6AOhaN-D9R"
+uri = "file://screenshots/social-page.jpg"
+type = "image"
+title = "Social Page — Crew Feed"
+
+[[outputs]]
+id = "e-worwtYpgkvrKk6m4sJb"
+uri = "file://screenshots/Social.txt"
+type = "text"
+title = "Social.tsx — Crew Feed source code"
+
+[[outputs]]
+id = "keBYMHXK-YE7p0RHD2Z6T"
+uri = "file://seapath-export.tar.gz"
+type = "unspecified"
+title = "SeaPath Project Export"
+
+[[outputs]]
+id = "Y3SyP1nCjeoUQI0IVN3Md"
+uri = "file://seapath-source.tar.gz"
+type = "unspecified"
+title = "SeaPath Source Export (15MB)"
